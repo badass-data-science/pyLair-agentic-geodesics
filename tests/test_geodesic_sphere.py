@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 from scipy.spatial import cKDTree
 
-from pylair.polyhedral import Octahedron, Icosahedron
-from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
 from pylair.geodesic_sphere import GeodesicSphere
+from pylair.polyhedral import Icosahedron, Octahedron
+from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
 
 
 def build_sphere(polyhedron_cls, frequency, radius=1.0, vpt=1e-7):

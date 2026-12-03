@@ -4,22 +4,22 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pylair.polyhedral import Icosahedron, Octahedron, Tetrahedron
-from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
-from pylair.geodesic_sphere import GeodesicSphere
+from pylair.api import build_dome
 from pylair.bill_of_materials import (
-    get_bill_of_materials,
+    _ellipsoid_normal,
+    _hub_type_signature,
+    compute_dihedral_angles,
+    compute_face_data,
     compute_hub_data,
     compute_spoke_angles,
-    group_hub_types,
-    _hub_type_signature,
-    _ellipsoid_normal,
-    compute_face_data,
+    get_bill_of_materials,
     group_face_types,
-    compute_dihedral_angles,
+    group_hub_types,
 )
 from pylair.elongation import elongate
-from pylair.api import build_dome
+from pylair.geodesic_sphere import GeodesicSphere
+from pylair.polyhedral import Icosahedron, Octahedron, Tetrahedron
+from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
 
 
 def build_sphere(frequency=1, radius=1.0, polyhedron=None):

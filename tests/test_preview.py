@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
+from pylair.assembly import build_assembly_manifest
 from pylair.preview import (
     equal_axis_limits,
-    render_preview_png_bytes,
-    save_preview,
     render_assembly_schematic_png_bytes,
+    render_preview_png_bytes,
     save_assembly_schematic,
+    save_preview,
 )
-from pylair.assembly import build_assembly_manifest
 
 
 def test_equal_axis_limits_gives_every_axis_the_same_span():

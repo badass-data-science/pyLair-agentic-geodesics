@@ -51,7 +51,9 @@ pytest
   failing count, not just an exception. Add/extend golden-value or oracle coverage
   alongside any change there rather than relying on spot-checks.
 
-No linter/formatter is configured — match the surrounding style in whichever file
+CI also runs `ruff check .` and `mypy` (install with `pip install -e ".[lint,mcp]"`;
+both are configured in `pyproject.toml`). Ruff checks lint rules and import sorting
+only. No formatter is enforced, so match the surrounding style in whichever file
 you're editing.
 
 ## Layout

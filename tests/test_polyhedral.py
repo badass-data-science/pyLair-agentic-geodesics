@@ -1,7 +1,15 @@
 import numpy as np
 import pytest
 
-from pylair.polyhedral import Vertex, Face, Chord, Octahedron, Icosahedron, Tetrahedron, build_lcd_faces
+from pylair.polyhedral import (
+    Chord,
+    Face,
+    Icosahedron,
+    Octahedron,
+    Tetrahedron,
+    Vertex,
+    build_lcd_faces,
+)
 
 
 def test_vertex_distance_to():

@@ -26,15 +26,22 @@
 #
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import List, Optional, Union
+from typing import Optional, Union
 
-import numpy as np
-
-from .polyhedral import Icosahedron, Octahedron, Tetrahedron, Polyhedron, build_lcd_faces
-from .symmetry_triangle import ClassOneMethodOneSymmetryTriangle, ClassTwoMethodOneSymmetryTriangle
 from .class_three import ClassThreeSymmetryTriangle
-from .geodesic_sphere import GeodesicSphere
 from .elongation import elongate
+from .geodesic_sphere import GeodesicSphere
+from .polyhedral import (
+  Icosahedron,
+  Octahedron,
+  Polyhedron,
+  Tetrahedron,
+  build_lcd_faces,
+)
+from .symmetry_triangle import (
+  ClassOneMethodOneSymmetryTriangle,
+  ClassTwoMethodOneSymmetryTriangle,
+)
 from .truncation import truncate
 
 
@@ -127,6 +134,7 @@ def build_dome(radius=1.0, frequency=4, polyhedron: Union[str, Polyhedron] = 'ic
   validate_truncation_params(truncation_x, truncation_y, truncation_z,
                              truncation_x_max, truncation_y_max, truncation_z_max)
 
+  polyhedral: Polyhedron
   if isinstance(polyhedron, str):
     if polyhedron == 'octahedron':
       polyhedral = Octahedron()
@@ -143,16 +151,21 @@ def build_dome(radius=1.0, frequency=4, polyhedron: Union[str, Polyhedron] = 'ic
   else:
     polyhedron_name = 'icosahedron'
 
+  symmetry_triangle: Union[ClassOneMethodOneSymmetryTriangle,
+                           ClassTwoMethodOneSymmetryTriangle,
+                           ClassThreeSymmetryTriangle]
+  face_source: Union[Polyhedron, SimpleNamespace]
   if dome_class == 2:
     symmetry_triangle = ClassTwoMethodOneSymmetryTriangle(frequency // 2, polyhedral)
     face_source = SimpleNamespace(faces=build_lcd_faces(polyhedral))
     extra_pairs = None
     local_priority = None
   elif dome_class == 3:
-    symmetry_triangle = ClassThreeSymmetryTriangle(frequency, n_frequency, polyhedral)
+    class_three_triangle = ClassThreeSymmetryTriangle(frequency, n_frequency, polyhedral)
+    symmetry_triangle = class_three_triangle
     face_source = polyhedral
-    extra_pairs = symmetry_triangle.cross_face_matches
-    local_priority = symmetry_triangle.local_priority
+    extra_pairs = class_three_triangle.cross_face_matches
+    local_priority = class_three_triangle.local_priority
   else:
     symmetry_triangle = ClassOneMethodOneSymmetryTriangle(frequency, polyhedral)
     face_source = polyhedral

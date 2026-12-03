@@ -73,7 +73,7 @@ def OutputWireframeVRML(V, C, the_filename):
   outfile.write("   }\n")
   outfile.write("   geometry IndexedLineSet {\n")
   outfile.write("        coord Coordinate {\n")
-  outfile.write("     point [\n");
+  outfile.write("     point [\n")
   for v in V:
     outfile.write(''.join([str(v[0]), " ", str(v[1]), " ", str(v[2]), ","]) + '\n')
   outfile.write("     ]")
@@ -277,7 +277,7 @@ def OutputFaceVRML(V, F, the_filename):
   outfile.write("   }\n")
   outfile.write("   geometry IndexedFaceSet {\n")
   outfile.write("        coord Coordinate {\n")
-  outfile.write("     point [\n");
+  outfile.write("     point [\n")
   for v in V:
     outfile.write(''.join([str(v[0]), " ", str(v[1]), " ", str(v[2]), ","]) + '\n')
   outfile.write("     ]")

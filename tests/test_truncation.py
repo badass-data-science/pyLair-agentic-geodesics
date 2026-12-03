@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
+from pylair.geodesic_sphere import GeodesicSphere
 from pylair.polyhedral import Icosahedron
 from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
-from pylair.geodesic_sphere import GeodesicSphere
 from pylair.truncation import truncate
 
 
