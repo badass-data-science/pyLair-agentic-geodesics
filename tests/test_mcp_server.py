@@ -280,3 +280,21 @@ def test_invalid_params_become_an_mcp_error_result():
             assert "even" in result.content[0].text
 
     asyncio.run(run())
+
+
+def test_export_dome_writes_everything_in_one_call_without_face_output(tmp_path):
+    # stl/obj/templates don't need face_output; leaving it off keeps the DXF.
+    out = str(tmp_path / "dome")
+    result = export_dome(out, frequency=4, dome_class=3, n_frequency=1,
+                         elongation_z=1.8, truncation_z=0.499999,
+                         preview=True, stl=True, obj=True,
+                         hub_templates=True, face_templates=True)
+
+    files = result["files_written"]
+    for ext in (".wrl", ".dxf", ".png", ".stl", ".obj"):
+        assert (out + ext) in files
+    assert sum("_hubtype" in f for f in files) == 32
+    assert sum("_facetype" in f for f in files) == 52
+    assert len(files) == 89
+    for f in files:
+        assert Path(f).exists()

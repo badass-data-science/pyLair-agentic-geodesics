@@ -160,10 +160,12 @@ def export_dome(output_path: str, radius: float = 1.0, frequency: int = 4,
                  cost_per_unit_area: Optional[float] = None,
                  panel_areal_density: Optional[float] = None) -> dict:
   """Compute the dome and write output files to disk (mirrors the `pylair`
-  CLI): DXF+VRML by default, or face-only VRML with face_output=True
-  (required for stl/obj/hub_templates/face_templates/cost_per_unit_area/
-  panel_areal_density). Truncation on any combination of axes correctly
-  preserves face data, so all of the above work regardless of
+  CLI): DXF+VRML by default, or face-only VRML with face_output=True.
+  face_output changes only those two files; stl, obj, hub_templates,
+  face_templates, cost_per_unit_area, and panel_areal_density work with
+  it on or off, so one call can write the DXF, VRML, preview, STL, OBJ,
+  and both kinds of template. Truncation on any combination of axes
+  correctly preserves face data, so all of the above work regardless of
   truncation_x/truncation_y/truncation_z (or their _max counterparts,
   which trim from each axis's maximum end instead). face_templates=True writes one
   DXF cutting template per unique panel shape. Returns the list of files
