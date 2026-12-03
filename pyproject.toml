@@ -12,6 +12,9 @@ authors = [
   { name = "Emily Williams" },
 ]
 requires-python = ">=3.10"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+]
 dependencies = [
   "numpy",
   "pandas",
