@@ -7,6 +7,7 @@ pyLair - An Agentic Geodesic Structure Designer
 [![CodeQL](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/github-code-scanning/codeql)
 [![Python 3.10 | 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](pyproject.toml)
 
 ![dome-image](blog-posts/edited_truncated.png)
 

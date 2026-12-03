@@ -10,6 +10,8 @@ lives under `[Unreleased]` against the `0.1.0` version in `pyproject.toml`.
 
 ### Added
 
+- A `Development Status :: 3 - Alpha` classifier in `pyproject.toml`, plus a
+  matching "status: alpha" README badge.
 - CodeQL code scanning, via GitHub's default setup (a repo setting, not a
   workflow file), covering the Python code and the Actions workflows, plus
   a README badge. `ci.yml` now limits its token to `contents: read`.
