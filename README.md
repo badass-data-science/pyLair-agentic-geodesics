@@ -4,6 +4,7 @@ pyLair - An Agentic Geodesic Structure Designer
 [![CI](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/ci.yml/badge.svg)](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/ci.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+[![CodeQL](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/github-code-scanning/codeql)
 [![Python 3.10 | 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -30,7 +31,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-CI also runs [Ruff](https://docs.astral.sh/ruff/) and [mypy](https://mypy-lang.org/) on every push and pull request. To run them locally:
+CI also runs [Ruff](https://docs.astral.sh/ruff/) and [mypy](https://mypy-lang.org/) on every push and pull request. Separately, GitHub's [CodeQL](https://codeql.github.com/) default setup (turned on in the repo's Settings → Code security, not a file in `.github/workflows/`) scans the Python code and the Actions workflows on pushes, pull requests, and a weekly schedule; findings appear in the Security tab. To run them locally:
 
 ```
 pip install -e ".[lint,mcp]"

@@ -10,6 +10,9 @@ lives under `[Unreleased]` against the `0.1.0` version in `pyproject.toml`.
 
 ### Added
 
+- CodeQL code scanning, via GitHub's default setup (a repo setting, not a
+  workflow file), covering the Python code and the Actions workflows, plus
+  a README badge. `ci.yml` now limits its token to `contents: read`.
 - Ruff and mypy CI jobs, with README badges. Ruff runs its default rule set
   plus import sorting. mypy checks `pylair/` with default settings. A new
   `lint` extra (`pip install -e ".[lint,mcp]"`) installs pinned `ruff`/`mypy`
