@@ -4,21 +4,21 @@ import json
 import numpy as np
 import pytest
 
-from pylair.polyhedral import Icosahedron
-from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
-from pylair.geodesic_sphere import GeodesicSphere
 from pylair.api import build_dome
 from pylair.assembly import (
-    build_assembly_manifest,
-    build_pyfit_job_spec_for_panels,
-    build_pyfit_job_spec_for_hubs,
+    _mirrored_triangle_polygon,
     attach_nest_placements,
+    build_assembly_manifest,
+    build_pyfit_job_spec_for_hubs,
+    build_pyfit_job_spec_for_panels,
     hub_label,
-    strut_label,
     panel_label,
     parse_instance_label,
-    _mirrored_triangle_polygon,
+    strut_label,
 )
+from pylair.geodesic_sphere import GeodesicSphere
+from pylair.polyhedral import Icosahedron
+from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
 
 
 def build_sphere_with_faces(frequency=4, radius=1.0, polyhedron=None):

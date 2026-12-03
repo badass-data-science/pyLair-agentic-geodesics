@@ -23,6 +23,7 @@
 import numpy as np
 from scipy.spatial import cKDTree
 
+
 class GeodesicSphere():
   def __init__(self, polyhedral, symmetry_triangle, vpt, radius, extra_pairs=None,
                local_priority=None):

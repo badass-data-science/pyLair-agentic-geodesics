@@ -32,14 +32,18 @@ from typing import List, Literal, Optional
 from mcp.server.fastmcp import FastMCP, Image
 
 from .api import build_dome
-from .bill_of_materials import get_bill_of_materials as compute_bom
-from .preview import render_preview_png_bytes, save_preview, render_assembly_schematic_png_bytes
-from .output import OutputDXF, OutputWireframeVRML, OutputFaceVRML, OutputSTL, OutputOBJ
 from .assembly import (
-    build_assembly_manifest,
-    build_pyfit_job_spec_for_panels,
-    build_pyfit_job_spec_for_hubs,
-    bom_template_paths,
+  bom_template_paths,
+  build_assembly_manifest,
+  build_pyfit_job_spec_for_hubs,
+  build_pyfit_job_spec_for_panels,
+)
+from .bill_of_materials import get_bill_of_materials as compute_bom
+from .output import OutputDXF, OutputFaceVRML, OutputOBJ, OutputSTL, OutputWireframeVRML
+from .preview import (
+  render_assembly_schematic_png_bytes,
+  render_preview_png_bytes,
+  save_preview,
 )
 
 mcp = FastMCP("pylair")

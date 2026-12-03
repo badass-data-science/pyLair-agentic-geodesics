@@ -10,6 +10,13 @@ lives under `[Unreleased]` against the `0.1.0` version in `pyproject.toml`.
 
 ### Added
 
+- Ruff and mypy CI jobs, with README badges. Ruff runs its default rule set
+  plus import sorting. mypy checks `pylair/` with default settings. A new
+  `lint` extra (`pip install -e ".[lint,mcp]"`) installs pinned `ruff`/`mypy`
+  and the pandas/scipy stubs. The existing code was cleaned up to pass both:
+  sorted imports, removed unused imports and stray semicolons, `is None` in
+  `cli.py`, and explicit type annotations in `api.build_dome`. Geometry is
+  unchanged.
 - Truncation from an axis's maximum end, and bands: `--truncation-z-max`/
   `--truncation-x-max`/`--truncation-y-max` (MCP/API: `truncation_z_max`/
   `truncation_x_max`/`truncation_y_max`) trim a fraction off that axis's top

@@ -22,20 +22,20 @@
 
 import numpy as np
 
-PI = np.pi
-
 from .polyhedral import Vertex
+
+PI = np.pi
 
 
 class SymmetryTriangle(object):
 
   def convertRCNotationToVertexIndex(self, r, c):
-    cnt = 0;
+    cnt = 0
     for i in range(len(self.row_list)):
       for j in range(len(self.row_list[i])):
         if (i == r) and (j == c):
           return cnt
-        cnt = cnt + 1;
+        cnt = cnt + 1
     return cnt
 
   def __init__(self, chord_frequency):
@@ -59,8 +59,8 @@ class SymmetryTriangle(object):
           self.chord_list.append([the_start, the_end])
 
         if c != 0:
-          the_start = self.convertRCNotationToVertexIndex(r, c);
-          the_end = self.convertRCNotationToVertexIndex(r+1, c-1);
+          the_start = self.convertRCNotationToVertexIndex(r, c)
+          the_end = self.convertRCNotationToVertexIndex(r+1, c-1)
           self.chord_list.append([the_start, the_end])
 
     # specify faces
@@ -90,8 +90,8 @@ class ClassOneMethodOneSymmetryTriangle(SymmetryTriangle):
     for r in range(0, f + 1):
       col_list = []
       for c in range(0, f - r + 1):
-        x = ((CL / np.float64(f)) * np.float64(r) * np.cos(PI / 3.)) + (CL / np.float64(f)) * np.float64(c) - (CL / np.float64(2.));
-        y = (CL / np.float64(f)) * np.float64(r) * np.sin(PI / 3.) - ((CL / np.float64(3.)) * np.sin(PI / np.float64(3)));
+        x = ((CL / np.float64(f)) * np.float64(r) * np.cos(PI / 3.)) + (CL / np.float64(f)) * np.float64(c) - (CL / np.float64(2.))
+        y = (CL / np.float64(f)) * np.float64(r) * np.sin(PI / 3.) - ((CL / np.float64(3.)) * np.sin(PI / np.float64(3)))
         col_list.append(Vertex(x, y, 0.))
         self.vertices.append(Vertex(x, y, 0.))
       self.row_list.append(col_list)

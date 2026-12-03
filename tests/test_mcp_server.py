@@ -9,16 +9,15 @@ pytest.importorskip("mcp")
 from mcp.shared.memory import create_connected_server_and_client_session
 
 from pylair.mcp_server import (
-    mcp,
     design_dome,
-    preview_dome,
-    get_bill_of_materials,
+    export_assembly_job_spec,
     export_dome,
     get_assembly_manifest,
-    export_assembly_job_spec,
+    get_bill_of_materials,
+    mcp,
+    preview_dome,
     render_assembly_schematic,
 )
-
 
 #
 # direct calls: @mcp.tool() leaves the decorated function callable as a

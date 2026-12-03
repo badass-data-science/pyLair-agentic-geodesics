@@ -41,13 +41,13 @@
 import numpy as np
 
 from .bill_of_materials import (
-    compute_hub_data,
-    compute_spoke_angles,
-    group_hub_types,
-    compute_face_data,
-    group_face_types,
-    compute_dihedral_angles,
-    cluster_chord_lengths,
+  cluster_chord_lengths,
+  compute_dihedral_angles,
+  compute_face_data,
+  compute_hub_data,
+  compute_spoke_angles,
+  group_face_types,
+  group_hub_types,
 )
 
 HUB_PREFIX = 'H'

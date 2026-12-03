@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 
 from pylair.api import build_dome, validate_geometry_params

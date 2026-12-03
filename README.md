@@ -2,6 +2,8 @@ pyLair - An Agentic Geodesic Structure Designer
 ======
 
 [![CI](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/ci.yml/badge.svg)](https://github.com/badass-data-science/pyLair-agentic-geodesics/actions/workflows/ci.yml)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
 [![Python 3.10 | 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -27,6 +29,16 @@ This installs `numpy`, `pandas`, `scipy`, and `matplotlib` as dependencies, and 
 pip install -e ".[test]"
 pytest
 ```
+
+CI also runs [Ruff](https://docs.astral.sh/ruff/) and [mypy](https://mypy-lang.org/) on every push and pull request. To run them locally:
+
+```
+pip install -e ".[lint,mcp]"
+ruff check .
+mypy
+```
+
+Both are configured in `pyproject.toml`. Ruff checks Ruff's own default rules (pyflakes plus the pycodestyle errors) and import sorting; it does not reformat code (`ruff format` isn't enforced). mypy checks `pylair/` with its default, non-strict settings. `mcp` is needed only so mypy can follow `pylair/mcp_server.py`'s imports.
 
 ## Usage
 

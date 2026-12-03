@@ -1,13 +1,12 @@
 import numpy as np
 import pytest
 
+from pylair.api import build_dome
+from pylair.bill_of_materials import compute_dihedral_angles, compute_face_data
+from pylair.geodesic_sphere import GeodesicSphere
+from pylair.output import OutputFaceTemplateDXF, OutputOBJ
 from pylair.polyhedral import Icosahedron, Octahedron
 from pylair.symmetry_triangle import ClassOneMethodOneSymmetryTriangle
-from pylair.geodesic_sphere import GeodesicSphere
-from pylair.bill_of_materials import compute_face_data, compute_dihedral_angles
-from pylair.output import OutputOBJ, OutputFaceTemplateDXF
-from pylair.api import build_dome
-
 
 # Independent, dev-time-only cross-checks of the face-geometry math added
 # alongside the panel Bill of Materials -- these libraries are never a

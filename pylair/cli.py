@@ -24,26 +24,27 @@
 #
 # load useful modules
 #
-import numpy as np
 import getopt
-import sys
 
 #
 # load pyLair modules
 #
 import json
+import sys
 
-from .polyhedral import Icosahedron, Octahedron, Tetrahedron
-from .output import OutputDXF, OutputWireframeVRML, OutputFaceVRML, OutputSTL, OutputOBJ
-from .bill_of_materials import get_bill_of_materials
-from .preview import save_preview, save_assembly_schematic
+import numpy as np
+
 from .api import build_dome
 from .assembly import (
-    build_assembly_manifest,
-    build_pyfit_job_spec_for_panels,
-    build_pyfit_job_spec_for_hubs,
-    bom_template_paths,
+  bom_template_paths,
+  build_assembly_manifest,
+  build_pyfit_job_spec_for_hubs,
+  build_pyfit_job_spec_for_panels,
 )
+from .bill_of_materials import get_bill_of_materials
+from .output import OutputDXF, OutputFaceVRML, OutputOBJ, OutputSTL, OutputWireframeVRML
+from .polyhedral import Icosahedron, Octahedron, Tetrahedron
+from .preview import save_assembly_schematic, save_preview
 
 
 def display_help():
@@ -328,7 +329,7 @@ def main():
   #
   # check for required options
   #
-  if output_path == None:
+  if output_path is None:
     print('An output path and filename is required. Use the -o argument. Exiting.')
     sys.exit(-1)
 

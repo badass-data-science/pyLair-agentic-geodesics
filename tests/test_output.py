@@ -2,12 +2,12 @@ import numpy as np
 
 from pylair.output import (
     OutputDXF,
-    OutputWireframeVRML,
-    OutputFaceVRML,
-    OutputSTL,
-    OutputOBJ,
-    OutputHubConnectorTemplateDXF,
     OutputFaceTemplateDXF,
+    OutputFaceVRML,
+    OutputHubConnectorTemplateDXF,
+    OutputOBJ,
+    OutputSTL,
+    OutputWireframeVRML,
 )
 
 

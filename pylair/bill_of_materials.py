@@ -22,11 +22,12 @@
 #
 # Load useful libraries
 #
-import numpy as np
-import pandas as pd
 import json
 
-from .output import OutputHubConnectorTemplateDXF, OutputFaceTemplateDXF
+import numpy as np
+import pandas as pd
+
+from .output import OutputFaceTemplateDXF, OutputHubConnectorTemplateDXF
 
 # Below this fraction of the dome's largest strut length, a chord (or a
 # panel with an edge that short) is flagged as a likely truncation-
@@ -67,10 +68,12 @@ def compute_hub_data(vertices, chords, elongation_factors=(1.0, 1.0, 1.0)):
   # connector template clustering below.
   hubs = {}
   for c in chords:
-    if not c[0] in hubs:  hubs[c[0]] = {'connected_vertices': {}, 'vertex' : None}
+    if c[0] not in hubs:
+      hubs[c[0]] = {'connected_vertices': {}, 'vertex' : None}
     hubs[c[0]]['connected_vertices'][c[1]] = {'vertex' : vertices[c[1]]}
     hubs[c[0]]['vertex'] = vertices[c[0]]
-    if not c[1] in hubs:  hubs[c[1]] = {'connected_vertices' : {}, 'vertex' : None}
+    if c[1] not in hubs:
+      hubs[c[1]] = {'connected_vertices' : {}, 'vertex' : None}
     hubs[c[1]]['connected_vertices'][c[0]] = {'vertex' : vertices[c[0]]}
     hubs[c[1]]['vertex'] = vertices[c[1]]
 
@@ -130,7 +133,8 @@ def compute_spoke_angles(hub_entry):
     # http://www.opengl.org/discussion_boards/showthread.php/159385-Deriving-angles-from-0-to-360-from-Dot-Product
     C = np.cross(reference_vector, comparison_vector)
     direction = np.dot(C, vertex)
-    if direction < 0.:  angle_in_degrees = -1 * angle_in_degrees
+    if direction < 0.:
+      angle_in_degrees = -1 * angle_in_degrees
 
     angles[spoke] = angle_in_degrees
 
