@@ -17,6 +17,12 @@ pyLair calculates vertices and chords of Class I ("Alternate"), Class II ("Triac
 
 For the geometric method (icosahedron/octahedron/tetrahedron subdivision, projection, truncation) and reference images, see [METHOD.md](blog-posts/METHOD.md).
 
+## The new pyLair book is out!
+
+![book-cover-image](geodesic-lair-cover.png)
+
+Available on Amazon at [B0H8DR445P](https://www.amazon.com/dp/B0H8DR445P).
+
 ## Installation
 
 Requires Python 3.10+.
