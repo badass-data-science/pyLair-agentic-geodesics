@@ -19,7 +19,7 @@ For the geometric method (icosahedron/octahedron/tetrahedron subdivision, projec
 
 ## The new pyLair book is out!
 
-<img src="geodesic-lair-cover.png" width="20%"/>
+<img src="geodesic-lair-cover.png" width="30%"/>
 
 Available on Amazon at [B0H8DR445P](https://www.amazon.com/dp/B0H8DR445P).
 
